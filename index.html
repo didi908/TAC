@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trabalho de Química — Petróleo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0a0a0c;
+      --text-white: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent-yellow: #facc15;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .site-bg {
+      position: fixed;
+      inset: 0;
+      background-image: url("abre-negócios-petróleo-19mar2019-gettyimages.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 0;
+    }
+
+    .site-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 10, 12, 0.84) 0%,
+        rgba(10, 10, 12, 0.78) 50%,
+        rgba(10, 10, 12, 0.90) 100%
+      );
+      z-index: 1;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--accent-yellow);
+      width: 0%;
+      transition: width 0.35s ease;
+      z-index: 30;
+    }
+
+    .top-hud {
+      position: fixed;
+      top: 1.5rem;
+      left: 2.5rem;
+      right: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .top-hud span.yellow {
+      color: var(--accent-yellow);
+      font-weight: 700;
+    }
+
+    .deck {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 5.5rem 8vw 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .kicker {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-yellow);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+      font-weight: 800;
+      line-height: 1.08;
+      color: var(--accent-yellow);
+      margin-bottom: 1.2rem;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+    }
+
+    h2 {
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--accent-yellow);
+      margin-bottom: 1.6rem;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.75);
+    }
+
+    h3 {
+      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+      font-weight: 700;
+      color: var(--accent-yellow);
+      margin-bottom: 0.45rem;
+    }
+
+    p {
+      font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+      line-height: 1.65;
+      color: var(--text-white);
+      max-width: 68ch;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .subtitle {
+      font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+      color: var(--text-white);
+      margin-bottom: 2.4rem;
+      max-width: 60ch;
+    }
+
+    .credits {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: clamp(1rem, 1.35vw, 1.2rem);
+    }
+
+    .credits strong {
+      color: var(--accent-yellow);
+      font-weight: 700;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.2rem 3rem;
+      margin-top: 0.5rem;
+    }
+
+    .topic-block p {
+      font-size: clamp(0.98rem, 1.25vw, 1.15rem);
+      color: var(--text-muted);
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      max-width: 72ch;
+    }
+
+    .clean-list li {
+      font-size: clamp(1.02rem, 1.35vw, 1.22rem);
+      line-height: 1.55;
+      color: var(--text-white);
+      padding-left: 1.4rem;
+      position: relative;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-yellow);
+      font-weight: 900;
+    }
+
+    .clean-list li strong {
+      color: var(--accent-yellow);
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .slide-img {
+      width: 100%;
+      max-height: 52vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .enem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .enem-img {
+      width: 100%;
+      max-height: 44vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .enem-question {
+      font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+      margin-bottom: 1.1rem;
+      color: var(--text-white);
+    }
+
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .option-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-white);
+      font-family: inherit;
+      font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+      text-align: left;
+      cursor: pointer;
+      padding: 0.35rem 0;
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+    }
+
+    .option-btn:hover {
+      color: var(--accent-yellow);
+      transform: translateX(4px);
+    }
+
+    .option-btn span.letter {
+      color: var(--accent-yellow);
+      font-weight: 800;
+    }
+
+    .option-btn.selected-correct {
+      color: var(--accent-yellow);
+      font-weight: 700;
+    }
+
+    .option-btn.selected-wrong {
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+
+    .feedback-text {
+      margin-top: 1rem;
+      font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+      line-height: 1.55;
+      color: var(--accent-yellow);
+      min-height: 3.2rem;
+    }
+
+    .controls {
+      position: fixed;
+      bottom: 1.4rem;
+      left: 2.5rem;
+      right: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+      font-size: 0.9rem;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 1.6rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-white);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--accent-yellow);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .hint {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 860px) {
+      .split-layout,
+      .enem-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .slide {
+        padding: 4.8rem 6vw 4.8rem;
+        justify-content: flex-start;
+      }
+      .hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-bg"></div>
+  <div class="site-overlay"></div>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="top-hud">
+    <div><span class="yellow">Trabalho de Química</span> — Petróleo</div>
+    <div id="slideCounter">01 / 09</div>
+  </header>
+
+  <main class="deck" id="deck">
+
+    <section class="slide active">
+      <div class="kicker">Apresentação Escolar</div>
+      <h1>Trabalho de Química:<br>Petróleo</h1>
+      <p class="subtitle">
+        Origem, composição química, processos de refino, derivados e seus impactos ambientais, sociais e econômicos no mundo moderno.
+      </p>
+      <div class="credits">
+        <div><strong>Professor:</strong> Everton</div>
+        <div><strong>Integrantes:</strong> Diego, Tony, Italo e Henzo</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">01 • Química Orgânica</div>
+      <h2>O que é o Petróleo?</h2>
+      <div class="split-layout">
+        <ul class="clean-list">
+          <li><strong>Definição:</strong> Substância oleosa, inflamável, menos densa que a água, com cheiro característico e coloração que varia do negro ao castanho-escuro.</li>
+          <li><strong>Composição Química:</strong> Mistura complexa formada majoritariamente por <strong>hidrocarbonetos</strong> (alcanos, cicloalcanos e aromáticos), compostos apenas por carbono e hidrogênio.</li>
+          <li><strong>Impurezas Naturais:</strong> Pequenas frações de enxofre, nitrogênio, oxigênio e traços metálicos que exigem tratamento durante o refino.</li>
+        </ul>
+        <div>
+          <img src="amostra-petroleo-foto-roberto-rosa-petrobras-scaled-e1773411992771-1024x627.jpg" alt="Coleta de amostra de petróleo bruto" class="slide-img" />
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">02 • Origem Natural</div>
+      <h2>Como o Petróleo se Forma?</h2>
+      <div class="columns">
+        <div class="topic-block">
+          <h3>1. Acúmulo Orgânico</h3>
+          <p>Restos de plâncton, algas e microrganismos marinhos depositam-se no fundo de antigos oceanos e lagos ao longo de milhões de anos.</p>
+        </div>
+        <div class="topic-block">
+          <h3>2. Soterramento e Pressão</h3>
+          <p>Camadas sucessivas de sedimentos cobrem essa matéria orgânica, criando um ambiente sem oxigênio (anaeróbico), sob altíssima pressão e temperatura.</p>
+        </div>
+        <div class="topic-block">
+          <h3>3. Migração e Armadilha</h3>
+          <p>A matéria se transforma em óleo e gás, migrando por rochas porosas até ficar retida sob rochas impermeáveis (como na camada do Pré-Sal).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">03 • Processos Industriais</div>
+      <h2>Extração e Destilação Fracionada</h2>
+      <ul class="clean-list">
+        <li><strong>Exploração e Perfuração:</strong> Mapeamento sísmico seguido pela perfuração de poços em terra (<em>onshore</em>) ou em plataformas marítimas (<em>offshore</em>).</li>
+        <li><strong>Destilação Fracionada:</strong> O petróleo bruto é aquecido em torres de fracionamento. Cada componente evapora e condensa em diferentes temperaturas conforme o tamanho de sua cadeia carbônica.</li>
+        <li><strong>Craqueamento Catalítico:</strong> Quebra de moléculas grandes e pesadas em moléculas menores e mais valiosas, aumentando o rendimento de gasolina e gás.</li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">04 • Aplicações no Cotidiano</div>
+      <h2>Principais Derivados do Petróleo</h2>
+      <div class="split-layout">
+        <ul class="clean-list">
+          <li><strong>Gás Liquefeito (GLP):</strong> Gás de cozinha utilizado em residências e comércios.</li>
+          <li><strong>Gasolina, Diesel e Querosene:</strong> Combustíveis essenciais para carros, caminhões, navios e aviação.</li>
+          <li><strong>Nafta Petroquímica:</strong> Matéria-prima para plásticos, borrachas sintéticas, tecidos, tintas e medicamentos.</li>
+          <li><strong>Óleos Lubrificantes e Asfalto:</strong> Redução de atrito em motores e pavimentação de rodovias.</li>
+        </ul>
+        <div>
+          <img src="images (1).jpeg" alt="Derivados do petróleo" class="slide-img" />
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">05 • Meio Ambiente</div>
+      <h2>Impactos Ambientais</h2>
+      <div class="columns">
+        <div class="topic-block">
+          <h3>Efeito Estufa e Clima</h3>
+          <p>A queima de combustíveis fósseis libera grandes quantidades de dióxido de carbono (CO₂), intensificando o aquecimento global e as mudanças climáticas.</p>
+        </div>
+        <div class="topic-block">
+          <h3>Chuva Ácida</h3>
+          <p>A combustão de derivados com enxofre e nitrogênio libera óxidos que reagem com a água da atmosfera, acidificando solos, rios e florestas.</p>
+        </div>
+        <div class="topic-block">
+          <h3>Marés Negras</h3>
+          <p>Vazamentos no transporte ou em plataformas formam uma película escura na água que impede a fotossíntese e asfixia aves, peixes e mamíferos marinhos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">06 • Sociedade</div>
+      <h2>Impactos Sociais</h2>
+      <ul class="clean-list">
+        <li><strong>Qualidade de Vida e Mobilidade:</strong> Viabilizou o transporte rápido de pessoas e alimentos, além da produção em larga escala de itens médicos e tecnológicos.</li>
+        <li><strong>Saúde Pública:</strong> A poluição atmosférica nos grandes centros urbanos agrava doenças respiratórias e cardiovasculares na população.</li>
+        <li><strong>Comunidades Costeiras e Conflitos:</strong> Acidentes ambientais afetam diretamente pescadores e populações litorâneas, enquanto a disputa por reservas gera tensões geopolíticas.</li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">07 • Economia</div>
+      <h2>Impactos Econômicos</h2>
+      <div class="columns">
+        <div class="topic-block">
+          <h3>Motor Industrial</h3>
+          <p>O petróleo ainda responde por grande parte da matriz energética mundial; oscilações no preço do barril afetam diretamente o frete e a inflação.</p>
+        </div>
+        <div class="topic-block">
+          <h3>Royalties e Empregos</h3>
+          <p>A cadeia produtiva gera milhares de empregos diretos e indiretos, além de arrecadação de royalties para estados e municípios produtores.</p>
+        </div>
+        <div class="topic-block">
+          <h3>Transição Energética</h3>
+          <p>Governos e empresas investem cada vez mais em biocombustíveis, energia solar e eólica para reduzir a dependência econômica de um recurso não renovável.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">08 • Aplicação no Vestibular — ENEM 2026 (Caderno Azul, 2º dia)</div>
+      <h2>Questão 92 — Derramamento de Óleo</h2>
+      <div class="enem-grid">
+        <div>
+          <img src="IMG-20261129-WA0003.jpg" alt="Processos físicos, químicos e biológicos do derramamento de óleo no mar" class="enem-img" />
+        </div>
+        <div>
+          <p class="enem-question">
+            Após um vazamento de petróleo no oceano, a mancha de óleo sofre diversos processos naturais ao longo do tempo, conforme representado no esquema. Entre os processos numerados de I a V, qual corresponde a uma <strong>transformação química</strong>?
+          </p>
+          <ul class="options-list" id="optionsList">
+            <li><button class="option-btn" data-option="A"><span class="letter">A)</span> I — Espalhamento</button></li>
+            <li><button class="option-btn" data-option="B"><span class="letter">B)</span> II — Evaporação</button></li>
+            <li><button class="option-btn" data-option="C"><span class="letter">C)</span> III — Oxidação</button></li>
+            <li><button class="option-btn" data-option="D"><span class="letter">D)</span> IV — Dispersão</button></li>
+            <li><button class="option-btn" data-option="E"><span class="letter">E)</span> V — Sedimentação</button></li>
+          </ul>
+          <div class="feedback-text" id="enemFeedback">
+            Clique em uma alternativa acima para conferir a resolução.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="controls">
+    <div class="hint">Use as setas ← → do teclado ou clique nos botões</div>
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn" disabled>← Anterior</button>
+      <button class="nav-btn" id="nextBtn">Próximo →</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    function updateSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+
+      const formattedCurrent = String(currentSlide + 1).padStart(2, '0');
+      const formattedTotal = String(totalSlides).padStart(2, '0');
+      slideCounter.textContent = `${formattedCurrent} / ${formattedTotal}`;
+
+      const progress = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${progress}%`;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+    }
+
+    prevBtn.addEventListener('click', () => updateSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => updateSlide(currentSlide + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        updateSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft') {
+        updateSlide(currentSlide - 1);
+      }
+    });
+
+    const optionButtons = document.querySelectorAll('.option-btn');
+    const enemFeedback = document.getElementById('enemFeedback');
+
+    optionButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.getAttribute('data-option');
+
+        optionButtons.forEach((b) => {
+          b.classList.remove('selected-correct', 'selected-wrong');
+          if (b.getAttribute('data-option') === 'C') {
+            b.classList.add('selected-correct');
+          } else if (b === btn) {
+            b.classList.add('selected-wrong');
+          }
+        });
+
+        if (chosen === 'C') {
+          enemFeedback.textContent =
+            'Correto! Alternativa C (III — Oxidação). A oxidação é a única transformação química entre os processos numerados, pois os componentes do petróleo reagem com o oxigênio e formam novas substâncias.';
+        } else {
+          enemFeedback.textContent =
+            'Incorreto. A alternativa correta é a C (III — Oxidação): ela é a única transformação química entre os processos numerados, pois os componentes do petróleo reagem com o oxigênio e formam novas substâncias (os demais são processos físicos).';
+        }
+      });
+    });
+
+    updateSlide(0);
+  </script>
+</body>
+</html>
