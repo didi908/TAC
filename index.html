@@ -28,12 +28,10 @@
       user-select: none;
     }
 
-    /* Imagem de fundo fixa com escurecimento para legibilidade total */
     .site-bg {
       position: fixed;
       inset: 0;
-      /* SUBSTITUA 'plataforma-fundo.jpg' PELO NOME DO SEU ARQUIVO DA 1ª IMAGEM */
-      background-image: url('plataforma-fundo.jpg');
+      background-image: url("abre-negócios-petróleo-19mar2019-gettyimages.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -52,7 +50,6 @@
       z-index: 1;
     }
 
-    /* Barra de progresso superior */
     .progress-bar {
       position: fixed;
       top: 0;
@@ -64,7 +61,6 @@
       z-index: 30;
     }
 
-    /* Cabeçalho discreto */
     .top-hud {
       position: fixed;
       top: 1.5rem;
@@ -85,7 +81,6 @@
       font-weight: 700;
     }
 
-    /* Container dos slides */
     .deck {
       position: relative;
       width: 100%;
@@ -113,7 +108,6 @@
       transform: translateY(0);
     }
 
-    /* Tipografia limpa sem caixas ou quadrados */
     .kicker {
       font-size: 0.95rem;
       font-weight: 700;
@@ -176,7 +170,6 @@
       font-weight: 700;
     }
 
-    /* Layouts abertos apenas com texto (sem bordas nem fundos) */
     .columns {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -218,7 +211,6 @@
       color: var(--accent-yellow);
     }
 
-    /* Layout com imagem lateral opcional (amostra e derivados) */
     .split-layout {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -233,7 +225,6 @@
       display: block;
     }
 
-    /* Slide da Questão ENEM */
     .enem-grid {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
@@ -304,7 +295,6 @@
       min-height: 3.2rem;
     }
 
-    /* Controles inferiores minimalistas (apenas texto) */
     .controls {
       position: fixed;
       bottom: 1.4rem;
@@ -367,7 +357,6 @@
 </head>
 <body>
 
-  <!-- 1ª Imagem como fundo do site -->
   <div class="site-bg"></div>
   <div class="site-overlay"></div>
 
@@ -380,7 +369,6 @@
 
   <main class="deck" id="deck">
 
-    <!-- SLIDE 1: CAPA -->
     <section class="slide active">
       <div class="kicker">Apresentação Escolar</div>
       <h1>Trabalho de Química:<br>Petróleo</h1>
@@ -393,7 +381,6 @@
       </div>
     </section>
 
-    <!-- SLIDE 2: O QUE É E COMPOSIÇÃO QUÍMICA -->
     <section class="slide">
       <div class="kicker">01 • Química Orgânica</div>
       <h2>O que é o Petróleo?</h2>
@@ -404,13 +391,11 @@
           <li><strong>Impurezas Naturais:</strong> Pequenas frações de enxofre, nitrogênio, oxigênio e traços metálicos que exigem tratamento durante o refino.</li>
         </ul>
         <div>
-          <!-- 2ª Imagem (Amostra de petróleo bruto) -->
-          <img src="amostra-petroleo.jpg" alt="Coleta de amostra de petróleo bruto" class="slide-img" />
+          <img src="amostra-petroleo-foto-roberto-rosa-petrobras-scaled-e1773411992771-1024x627.jpg" alt="Coleta de amostra de petróleo bruto" class="slide-img" />
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 3: FORMAÇÃO GEOLÓGICA -->
     <section class="slide">
       <div class="kicker">02 • Origem Natural</div>
       <h2>Como o Petróleo se Forma?</h2>
@@ -430,7 +415,6 @@
       </div>
     </section>
 
-    <!-- SLIDE 4: EXTRAÇÃO E REFINO -->
     <section class="slide">
       <div class="kicker">03 • Processos Industriais</div>
       <h2>Extração e Destilação Fracionada</h2>
@@ -441,7 +425,6 @@
       </ul>
     </section>
 
-    <!-- SLIDE 5: PRINCIPAIS DERIVADOS -->
     <section class="slide">
       <div class="kicker">04 • Aplicações no Cotidiano</div>
       <h2>Principais Derivados do Petróleo</h2>
@@ -453,13 +436,11 @@
           <li><strong>Óleos Lubrificantes e Asfalto:</strong> Redução de atrito em motores e pavimentação de rodovias.</li>
         </ul>
         <div>
-          <!-- 3ª Imagem (Derivados do petróleo) -->
-          <img src="derivados-petroleo.jpg" alt="Derivados do petróleo" class="slide-img" />
+          <img src="images (1).jpeg" alt="Derivados do petróleo" class="slide-img" />
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 6: IMPACTOS AMBIENTAIS -->
     <section class="slide">
       <div class="kicker">05 • Meio Ambiente</div>
       <h2>Impactos Ambientais</h2>
@@ -479,7 +460,6 @@
       </div>
     </section>
 
-    <!-- SLIDE 7: IMPACTOS SOCIAIS -->
     <section class="slide">
       <div class="kicker">06 • Sociedade</div>
       <h2>Impactos Sociais</h2>
@@ -490,7 +470,6 @@
       </ul>
     </section>
 
-    <!-- SLIDE 8: IMPACTOS ECONÔMICOS -->
     <section class="slide">
       <div class="kicker">07 • Economia</div>
       <h2>Impactos Econômicos</h2>
@@ -510,14 +489,12 @@
       </div>
     </section>
 
-    <!-- SLIDE 9: QUESTÃO ENEM 2026 -->
     <section class="slide">
       <div class="kicker">08 • Aplicação no Vestibular — ENEM 2026 (Caderno Azul, 2º dia)</div>
       <h2>Questão 92 — Derramamento de Óleo</h2>
       <div class="enem-grid">
         <div>
-          <!-- Última Imagem (Imagem da questão do ENEM) -->
-          <img src="questao-enem.jpg" alt="Processos físicos, químicos e biológicos do derramamento de óleo no mar" class="enem-img" />
+          <img src="IMG-20261129-WA0003.jpg" alt="Processos físicos, químicos e biológicos do derramamento de óleo no mar" class="enem-img" />
         </div>
         <div>
           <p class="enem-question">
@@ -586,7 +563,6 @@
       }
     });
 
-    // Interatividade da Questão 92 do ENEM 2026
     const optionButtons = document.querySelectorAll('.option-btn');
     const enemFeedback = document.getElementById('enemFeedback');
 
