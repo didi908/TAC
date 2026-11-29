@@ -1,0 +1,863 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trabalho de Química — Petróleo</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter e Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome para ícones minimalistas -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Fundo escuro profundo e tipografia limpa */
+    body {
+      background-color: #0a0a0c;
+      color: #e5e5e5;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Transição suave entre slides sem caixas ou bordas externas */
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Barra de rolagem discreta */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between font-sans antialiased selection:bg-[#facc15] selection:text-[#0a0a0c]">
+
+  <!-- Barra de Progresso Fina Amarela no Topo -->
+  <div class="fixed top-0 left-0 w-full h-[2px] bg-white/10 z-50">
+    <div id="progressBar" class="h-full bg-[#facc15] transition-all duration-300" style="width: 11.11%;"></div>
+  </div>
+
+  <!-- Cabeçalho Minimalista (Sem Caixas) -->
+  <header class="w-full max-w-6xl mx-auto px-6 sm:px-12 pt-7 pb-3 flex items-center justify-between z-40">
+    <div class="flex items-center gap-3 text-xs sm:text-sm tracking-widest uppercase">
+      <span class="text-[#facc15] font-semibold">Trabalho de Química</span>
+      <span class="text-white/25 hidden sm:inline">|</span>
+      <span class="text-white/60 hidden sm:inline">Prof. Everton</span>
+    </div>
+
+    <div class="flex items-center gap-5 text-xs sm:text-sm">
+      <!-- Botão Índice Rápido -->
+      <button id="btnIndex" title="Índice de Slides (Tecla M)" class="text-white/75 hover:text-[#facc15] transition flex items-center gap-2 cursor-pointer py-1">
+        <span class="uppercase tracking-wider text-xs hidden sm:inline">Índice</span>
+        <span id="slideCounter" class="font-display font-bold text-[#facc15]">01 / 09</span>
+      </button>
+
+      <span class="text-white/20">|</span>
+
+      <!-- Botão Tela Cheia -->
+      <button id="btnFullscreen" title="Tela Cheia (Tecla F)" class="text-white/75 hover:text-[#facc15] transition cursor-pointer py-1">
+        <i id="fullscreenIcon" class="fa-solid fa-expand text-sm"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu Rápido de Índice (Fundo escuro translúcido limpo, zero caixas coloridas) -->
+  <div id="indexModal" class="fixed inset-0 bg-[#0a0a0c]/95 backdrop-blur-md z-50 hidden items-center justify-center p-6">
+    <div class="max-w-2xl w-full">
+      <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-6">
+        <h3 class="font-display text-xl sm:text-2xl font-bold text-[#facc15]">
+          Roteiro da Apresentação
+        </h3>
+        <button id="closeIndex" class="text-white/70 hover:text-[#facc15] text-sm uppercase tracking-widest transition cursor-pointer py-1 px-2">
+          Fechar [ESC]
+        </button>
+      </div>
+      <div id="indexList" class="flex flex-col divide-y divide-white/10 max-h-[65vh] overflow-y-auto">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Área Principal dos Slides (Apenas textos diretamente sobre o fundo escuro) -->
+  <main class="flex-grow flex items-center justify-center px-6 sm:px-12 py-6">
+    <div class="w-full max-w-6xl">
+
+      <!-- =========================================================
+           SLIDE 1: CAPA
+      ========================================================= -->
+      <section class="slide active flex-col justify-center min-h-[480px]" data-title="01. Capa — Trabalho de Química">
+        <div class="space-y-8">
+          <div class="space-y-4">
+            <p class="text-[#facc15] text-sm sm:text-base font-semibold uppercase tracking-[0.2em]">
+              Apresentação Escolar
+            </p>
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-none">
+              Trabalho de Química
+            </h1>
+            <p class="font-display text-xl sm:text-3xl font-semibold text-[#facc15] pt-1">
+              Petróleo: Da Formação ao Nosso Dia a Dia
+            </p>
+          </div>
+
+          <p class="text-[#e5e5e5]/85 text-base sm:text-xl leading-relaxed max-w-3xl font-light">
+            Como uma mistura milenar de hidrocarbonetos se tornou a principal fonte de energia do planeta, transformou a indústria moderna e trouxe desafios ambientais, sociais e econômicos que precisamos encarar hoje.
+          </p>
+
+          <!-- Linha divisória fina -->
+          <div class="w-full h-[1px] bg-white/15 my-6"></div>
+
+          <!-- Créditos limpos sem caixas -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-12 pt-1">
+            <div>
+              <span class="block text-xs uppercase tracking-[0.18em] text-white/50 mb-1.5">
+                Professor Orientador
+              </span>
+              <p class="font-display text-xl sm:text-2xl font-bold text-[#facc15]">
+                Everton
+              </p>
+            </div>
+
+            <div>
+              <span class="block text-xs uppercase tracking-[0.18em] text-white/50 mb-1.5">
+                Integrantes do Grupo
+              </span>
+              <p class="font-display text-xl sm:text-2xl font-bold text-white">
+                Diego, Tony, Italo e Henzo
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 2: O QUE É O PETRÓLEO E SUA QUÍMICA
+      ========================================================= -->
+      <section class="slide flex-col justify-center min-h-[480px]" data-title="02. O que é o Petróleo e sua Química">
+        <div class="space-y-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-[#facc15] font-semibold">01 • Química Orgânica</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+              O que é o Petróleo e sua Química
+            </h2>
+          </div>
+
+          <p class="text-[#e5e5e5] text-lg sm:text-xl leading-relaxed max-w-4xl font-light">
+            O nome vem do latim <span class="text-[#facc15] font-medium">petra</span> (pedra) e <span class="text-[#facc15] font-medium">oleum</span> (óleo). Na prática, é um líquido escuro, oleoso, inflamável e menos denso que a água — por isso flutua quando vaza no mar. Por movimentar trilhões de dólares no mundo todo, ficou conhecido como <span class="text-[#facc15] font-semibold">"Ouro Negro"</span>.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2 border-t border-white/15">
+            <div class="pt-4 space-y-2">
+              <h3 class="font-display text-xl font-bold text-[#facc15]">
+                Hidrocarbonetos
+              </h3>
+              <p class="text-sm sm:text-base text-[#e5e5e5]/85 leading-relaxed">
+                Cerca de 90% a 98% do petróleo é formado apenas por átomos de <strong>Carbono (C)</strong> e <strong>Hidrogênio (H)</strong> ligados em cadeias abertas (alcanos), fechadas (cicloalcanos) e aromáticas.
+              </p>
+            </div>
+
+            <div class="pt-4 space-y-2 md:border-l md:border-white/10 md:pl-8">
+              <h3 class="font-display text-xl font-bold text-[#facc15]">
+                Mistura Complexa
+              </h3>
+              <p class="text-sm sm:text-base text-[#e5e5e5]/85 leading-relaxed">
+                Não é uma substância única, mas uma mistura homogênea com milhares de moléculas diferentes. Quanto maior a cadeia de carbonos, mais grosso e pesado é o óleo.
+              </p>
+            </div>
+
+            <div class="pt-4 space-y-2 md:border-l md:border-white/10 md:pl-8">
+              <h3 class="font-display text-xl font-bold text-[#facc15]">
+                Impurezas Naturais
+              </h3>
+              <p class="text-sm sm:text-base text-[#e5e5e5]/85 leading-relaxed">
+                Os outros 2% a 10% trazem elementos como <strong>Enxofre (S)</strong>, <strong>Nitrogênio (N)</strong> e <strong>Oxigênio (O)</strong>, que definem o cheiro forte e exigem tratamento nas refinarias.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 3: FORMAÇÃO E EXTRAÇÃO
+      ========================================================= -->
+      <section class="slide flex-col justify-center min-h-[480px]" data-title="03. Formação Geológica e Extração">
+        <div class="space-y-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-[#facc15] font-semibold">02 • Origem e Produção</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+              Como se Forma e Como é Extraído
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 pt-2">
+            <!-- Coluna 1: Formação -->
+            <div class="space-y-4">
+              <h3 class="font-display text-2xl font-bold text-[#facc15] border-b border-white/15 pb-2">
+                Uma Receita de Milhões de Anos
+              </h3>
+              <p class="text-base text-[#e5e5e5]/90 leading-relaxed">
+                Tudo começou há milhões de anos, quando restos de algas, plâncton e pequenos seres marinhos se depositaram no fundo de antigos oceanos e foram cobertos por lama e areia.
+              </p>
+              <p class="text-base text-[#e5e5e5]/90 leading-relaxed">
+                Sem oxigênio para apodrecer normalmente e submetida a <span class="text-[#facc15] font-medium">altíssimas pressões e temperaturas</span> no subsolo, essa matéria orgânica se transformou lentamente em óleo e gás natural, ficando presa em bacias sedimentares.
+              </p>
+            </div>
+
+            <!-- Coluna 2: Extração -->
+            <div class="space-y-4 lg:border-l lg:border-white/15 lg:pl-12">
+              <h3 class="font-display text-2xl font-bold text-[#facc15] border-b border-white/15 pb-2">
+                Da Perfuração ao Pré-Sal
+              </h3>
+              <ul class="space-y-3 text-base text-[#e5e5e5]/90 leading-relaxed">
+                <li>
+                  <strong class="text-white">Prospecção Sísmica:</strong> Geólogos enviam ondas sonoras ao subsolo para mapear onde estão as rochas reservatório.
+                </li>
+                <li>
+                  <strong class="text-white">Em Terra (Onshore):</strong> Torres perfuram o solo e bombas mecânicas conhecidas como "cavalos-de-pau" puxam o óleo para a superfície.
+                </li>
+                <li>
+                  <strong class="text-white">No Mar (Offshore):</strong> Plataformas gigantes operam em águas profundas. No Brasil, o destaque é o <span class="text-[#facc15] font-medium">Pré-Sal</span>, a mais de 5 mil metros de profundidade sob uma espessa camada de sal.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 4: REFINO E DESTILAÇÃO FRACIONADA
+      ========================================================= -->
+      <section class="slide flex-col justify-center min-h-[480px]" data-title="04. Refino e Destilação Fracionada">
+        <div class="space-y-7">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-[#facc15] font-semibold">03 • Separação de Misturas</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+              Refino e Destilação Fracionada
+            </h2>
+          </div>
+
+          <p class="text-[#e5e5e5]/90 text-base sm:text-lg leading-relaxed max-w-4xl">
+            Do jeito que sai do poço, o petróleo quase não tem utilidade. Nas refinarias, ele é aquecido a cerca de <span class="text-[#facc15] font-semibold">400 °C</span> e enviado para uma torre alta onde ocorre a <strong class="text-white">destilação fracionada</strong>: cada derivado é separado de acordo com seu <span class="text-[#facc15] font-semibold">ponto de ebulição</span>.
+          </p>
+
+          <!-- Lista limpa em 2 colunas sem caixas -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 pt-3 border-t border-white/15 text-sm sm:text-base">
+            <div class="flex justify-between items-baseline border-b border-white/10 pb-2">
+              <span class="font-display font-bold text-[#facc15]">Gás de Cozinha (GLP)</span>
+              <span class="text-white/75 text-right">Topo da torre (mais leve, até 40 °C)</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-b border-white/10 pb-2">
+              <span class="font-display font-bold text-[#facc15]">Gasolina e Nafta</span>
+              <span class="text-white/75 text-right">Combustível de carros e base dos plásticos</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-b border-white/10 pb-2">
+              <span class="font-display font-bold text-[#facc15]">Querosene de Aviação</span>
+              <span class="text-white/75 text-right">Faixa intermediária (180 °C a 250 °C)</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-b border-white/10 pb-2">
+              <span class="font-display font-bold text-[#facc15]">Óleo Diesel</span>
+              <span class="text-white/75 text-right">Caminhões, ônibus, trens e navios</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-b border-white/10 pb-2">
+              <span class="font-display font-bold text-[#facc15]">Óleos Lubrificantes</span>
+              <span class="text-white/75 text-right">Reduzem o atrito em motores e máquinas</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-b border-white/10 pb-2">
+              <span class="font-display font-bold text-[#facc15]">Asfalto</span>
+              <span class="text-white/75 text-right">Fundo da torre (resíduo mais pesado, &gt; 500 °C)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 5: IMPACTOS AMBIENTAIS
+      ========================================================= -->
+      <section class="slide flex-col justify-center min-h-[480px]" data-title="05. Impactos Ambientais">
+        <div class="space-y-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-[#facc15] font-semibold">04 • Meio Ambiente e Clima</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+              Impactos Ambientais
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
+            <div class="space-y-3 border-t-2 border-[#facc15] pt-4">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-[#facc15]">
+                Efeito Estufa e Clima
+              </h3>
+              <p class="text-sm sm:text-base text-[#e5e5e5]/85 leading-relaxed">
+                A queima de gasolina e diesel libera bilhões de toneladas de <strong>CO₂ (gás carbônico)</strong> na atmosfera. Isso retém calor no planeta, acelera o aquecimento global e intensifica secas, enchentes e ondas de calor.
+              </p>
+            </div>
+
+            <div class="space-y-3 border-t-2 border-white/30 pt-4">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-[#facc15]">
+                Derramamentos no Mar
+              </h3>
+              <p class="text-sm sm:text-base text-[#e5e5e5]/85 leading-relaxed">
+                Acidentes em navios petroleiros ou plataformas criam as chamadas "marés negras". O óleo impede a passagem de luz na água, sufoca peixes, aves marinhas e destrói manguezais por décadas.
+              </p>
+            </div>
+
+            <div class="space-y-3 border-t-2 border-white/30 pt-4">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-[#facc15]">
+                Poluição por Plásticos
+              </h3>
+              <p class="text-sm sm:text-base text-[#e5e5e5]/85 leading-relaxed">
+                Quase todo plástico vem da nafta do petróleo. Descartados de forma errada, sacolas e garrafas demoram séculos para se decompor e viram microplásticos que contaminam rios, oceanos e alimentos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 6: IMPACTOS SOCIAIS
+      ========================================================= -->
+      <section class="slide flex-col justify-center min-h-[480px]" data-title="06. Impactos Sociais">
+        <div class="space-y-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-[#facc15] font-semibold">05 • Sociedade e Comunidades</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+              Impactos Sociais
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 pt-2">
+            <!-- Lado Positivo -->
+            <div class="space-y-4">
+              <h3 class="font-display text-2xl font-bold text-[#facc15] border-b border-white/15 pb-2">
+                Avanços e Desenvolvimento Urbano
+              </h3>
+              <p class="text-base text-[#e5e5e5]/90 leading-relaxed">
+                A cadeia do petróleo gera milhares de empregos diretos e indiretos, impulsiona a construção de portos, rodovias e acelera o crescimento de cidades polo.
+              </p>
+              <p class="text-base text-[#e5e5e5]/90 leading-relaxed">
+                Além disso, derivados petroquímicos garantem itens essenciais para a saúde pública, como seringas descartáveis, luvas cirúrgicas, embalagens estéreis e medicamentos.
+              </p>
+            </div>
+
+            <!-- Lado Crítico -->
+            <div class="space-y-4 lg:border-l lg:border-white/15 lg:pl-12">
+              <h3 class="font-display text-2xl font-bold text-[#facc15] border-b border-white/15 pb-2">
+                Desigualdade, Saúde e Riscos
+              </h3>
+              <ul class="space-y-3 text-base text-[#e5e5e5]/90 leading-relaxed">
+                <li>
+                  <strong class="text-white">Distribuição dos Royalties:</strong> Nem sempre o dinheiro arrecadado melhora a vida da população local, gerando cidades ricas com bairros sem saneamento básico.
+                </li>
+                <li>
+                  <strong class="text-white">Saúde Respiratória:</strong> A fumaça dos veículos e refinarias aumenta casos de asma e doenças pulmonares nas grandes metrópoles.
+                </li>
+                <li>
+                  <strong class="text-white">Riscos de Trabalho:</strong> Operários em alto-mar enfrentam jornadas intensas e riscos constantes de explosões e vazamentos químicos.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 7: IMPACTOS ECONÔMICOS
+      ========================================================= -->
+      <section class="slide flex-col justify-center min-h-[480px]" data-title="07. Impactos Econômicos">
+        <div class="space-y-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-[#facc15] font-semibold">06 • Economia e Geopolítica</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+              Impactos Econômicos
+            </h2>
+          </div>
+
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/15 pt-6">
+              <div class="space-y-2">
+                <h3 class="font-display text-xl font-bold text-[#facc15]">
+                  Motor da Economia Global
+                </h3>
+                <p class="text-sm sm:text-base text-[#e5e5e5]/85 leading-relaxed">
+                  O petróleo é uma das commodities mais negociadas do mundo. No Brasil, representa uma das maiores fatias das exportações, trazendo bilhões em impostos e royalties.
+                </p>
+              </div>
+
+              <div class="space-y-2 md:border-l md:border-white/10 md:pl-8">
+                <h3 class="font-display text-xl font-bold text-[#facc15]">
+                  Efeito Cascata na Inflação
+                </h3>
+                <p class="text-sm sm:text-base text-[#e5e5e5]/85 leading-relaxed">
+                  Quando o barril de petróleo fica mais caro lá fora, o diesel sobe aqui dentro. Como quase tudo no Brasil viaja de caminhão, o preço dos alimentos e produtos sobe junto.
+                </p>
+              </div>
+
+              <div class="space-y-2 md:border-l md:border-white/10 md:pl-8">
+                <h3 class="font-display text-xl font-bold text-[#facc15]">
+                  Geopolítica e Transição
+                </h3>
+                <p class="text-sm sm:text-base text-[#e5e5e5]/85 leading-relaxed">
+                  Guerras e decisões de grupos como a <strong>OPEP</strong> abalam bolsas de valores no mundo inteiro. Por isso, países investem cada vez mais na transição para energias limpas.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/15">
+              <p class="text-base sm:text-lg text-white/90 italic font-light">
+                "Quem controla a energia controla o ritmo da economia — mas o século XXI exige que essa riqueza financie fontes renováveis."
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 8: CONCLUSÃO E CRÉDITOS
+      ========================================================= -->
+      <section class="slide flex-col justify-center min-h-[480px]" data-title="08. Conclusão e Créditos">
+        <div class="space-y-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-[#facc15] font-semibold">07 • Síntese Final</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+              Conclusão: O Futuro da Energia
+            </h2>
+          </div>
+
+          <p class="text-[#e5e5e5] text-lg sm:text-2xl leading-relaxed max-w-4xl font-light">
+            O petróleo foi indispensável para construir o mundo moderno em que vivemos, mas é um <span class="text-[#facc15] font-medium">recurso finito</span> e altamente poluente. O grande desafio da Química atual é equilibrar o desenvolvimento econômico com a preservação ambiental, avançando nos <span class="text-[#facc15] font-medium">biocombustíveis, na energia solar, eólica e na química verde</span>.
+          </p>
+
+          <div class="w-full h-[1px] bg-white/15 my-6"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-2">
+            <div class="space-y-1">
+              <p class="font-display text-2xl sm:text-3xl font-bold text-[#facc15]">
+                Obrigado pela atenção!
+              </p>
+              <p class="text-sm sm:text-base text-white/70">
+                Trabalho de Química — Apresentado ao <strong class="text-white">Professor Everton</strong>
+              </p>
+            </div>
+
+            <div class="sm:text-right">
+              <span class="block text-xs uppercase tracking-[0.18em] text-white/50 mb-1">
+                Equipe Responsável
+              </span>
+              <p class="font-display text-xl sm:text-2xl font-bold text-white">
+                Diego • Tony • Italo • Henzo
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 9: QUESTÃO DO ENEM 2026 (INTERATIVA)
+      ========================================================= -->
+      <section class="slide flex-col justify-center min-h-[480px]" data-title="09. Questão ENEM 2026 (Caderno Azul)">
+        <div class="space-y-6">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-[#facc15] font-semibold">
+              08 • Aplicação no Vestibular — ENEM 2026 (Caderno Azul, 2º Dia — Questão 92)
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1.5">
+              Intemperismo do Petróleo no Oceano
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pt-1">
+            <!-- Coluna Esquerda: Esquema SVG Minimalista (Sem caixas, apenas traços branco/amarelo) -->
+            <div class="lg:col-span-5 space-y-3">
+              <svg viewBox="0 0 460 250" class="w-full h-auto overflow-visible" aria-label="Esquema dos processos do petróleo derramado no mar">
+                <!-- Sol minimalista em amarelo -->
+                <circle cx="230" cy="24" r="11" fill="#facc15" />
+                <g stroke="#facc15" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="230" y1="5" x2="230" y2="9" />
+                  <line x1="230" y1="39" x2="230" y2="43" />
+                  <line x1="211" y1="24" x2="215" y2="24" />
+                  <line x1="245" y1="24" x2="249" y2="24" />
+                  <line x1="216" y1="10" x2="219" y2="13" />
+                  <line x1="241" y1="35" x2="244" y2="38" />
+                  <line x1="244" y1="10" x2="241" y2="13" />
+                  <line x1="219" y1="35" x2="216" y2="38" />
+                </g>
+
+                <!-- Linha da superfície do mar -->
+                <line x1="10" y1="105" x2="450" y2="105" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+                <!-- Mancha de óleo na superfície -->
+                <ellipse cx="230" cy="105" rx="78" ry="6" fill="#facc15" />
+
+                <!-- Gotículas dispersando e sedimentando -->
+                <g fill="#facc15" opacity="0.85">
+                  <circle cx="185" cy="118" r="2" />
+                  <circle cx="205" cy="122" r="2.5" />
+                  <circle cx="225" cy="117" r="2" />
+                  <circle cx="245" cy="121" r="2.5" />
+                  <circle cx="268" cy="116" r="2" />
+                  <circle cx="198" cy="136" r="2" />
+                  <circle cx="220" cy="142" r="2.5" />
+                  <circle cx="242" cy="138" r="2" />
+                  <circle cx="256" cy="148" r="2" />
+                  <circle cx="215" cy="160" r="2" />
+                  <circle cx="234" cy="168" r="2.5" />
+                  <circle cx="226" cy="186" r="2" />
+                  <circle cx="233" cy="204" r="2.5" />
+                </g>
+
+                <!-- Fundo marinho -->
+                <line x1="10" y1="224" x2="450" y2="224" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+
+                <!-- Setas dos Processos -->
+                <defs>
+                  <marker id="arrowYellow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#facc15" />
+                  </marker>
+                  <marker id="arrowWhite" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#ffffff" />
+                  </marker>
+                </defs>
+
+                <!-- Espalhamento (I) Esquerda e Direita -->
+                <line x1="145" y1="98" x2="108" y2="98" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arrowWhite)" />
+                <line x1="315" y1="98" x2="352" y2="98" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arrowWhite)" />
+
+                <!-- Evaporação (II) -->
+                <path d="M 178 88 Q 175 68 192 54" fill="none" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arrowWhite)" />
+
+                <!-- Oxidação (III) -->
+                <line x1="286" y1="54" x2="286" y2="90" stroke="#facc15" stroke-width="2" marker-end="url(#arrowYellow)" />
+
+                <!-- Dissolução -->
+                <path d="M 162 115 Q 160 135 178 148" fill="none" stroke="#ffffff" stroke-width="1.3" marker-end="url(#arrowWhite)" />
+
+                <!-- Dispersão (IV) -->
+                <path d="M 300 116 Q 302 140 282 156" fill="none" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arrowWhite)" />
+
+                <!-- Sedimentação (V) -->
+                <line x1="210" y1="176" x2="210" y2="210" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arrowWhite)" />
+
+                <!-- Rótulos Textuais Limpos -->
+                <text x="102" y="101" fill="#ffffff" font-size="11" font-weight="600" text-anchor="end">Espalhamento (I)</text>
+                <text x="358" y="101" fill="#ffffff" font-size="11" font-weight="600" text-anchor="start">Espalhamento (I)</text>
+                <text x="182" y="45" fill="#ffffff" font-size="11" font-weight="600" text-anchor="middle">Evaporação (II)</text>
+                <text x="292" y="45" fill="#facc15" font-size="11.5" font-weight="700" text-anchor="middle">Oxidação (III)</text>
+                <text x="230" y="92" fill="#ffffff" font-size="10.5" opacity="0.85" text-anchor="middle">Emulsificação</text>
+                <text x="230" y="131" fill="#0a0a0c" font-size="10" font-weight="700" text-anchor="middle">Biodegradação</text>
+                <text x="154" y="154" fill="#ffffff" font-size="10.5" opacity="0.85" text-anchor="end">Dissolução</text>
+                <text x="308" y="160" fill="#ffffff" font-size="11" font-weight="600" text-anchor="start">Dispersão (IV)</text>
+                <text x="202" y="202" fill="#ffffff" font-size="11" font-weight="600" text-anchor="end">Sedimentação (V)</text>
+              </svg>
+              <p class="text-xs text-white/50">
+                Esquema dos processos naturais após vazamento de petróleo no mar.
+              </p>
+            </div>
+
+            <!-- Coluna Direita: Enunciado, Alternativas Clicáveis e Resolução -->
+            <div class="lg:col-span-7 space-y-5 lg:border-l lg:border-white/15 lg:pl-10">
+              <p class="text-sm sm:text-base text-[#e5e5e5]/95 leading-relaxed">
+                Quando ocorre um derramamento de petróleo no oceano, a mancha de óleo sofre diversos processos naturais de intemperismo, conforme representado no esquema. <strong class="text-[#facc15] font-semibold">Entre os processos numerados de I a V, qual corresponde a uma transformação química?</strong>
+              </p>
+
+              <!-- Alternativas (Apenas texto clicável, zero caixas ou bordas fechadas) -->
+              <div id="enemOptions" class="flex flex-col space-y-2.5 pt-1 text-sm sm:text-base">
+                <button type="button" data-option="A" class="enem-opt text-left py-1 text-white/85 hover:text-[#facc15] transition cursor-pointer flex items-baseline gap-3">
+                  <span class="font-display font-bold text-[#facc15]">A)</span>
+                  <span>I — espalhamento</span>
+                </button>
+
+                <button type="button" data-option="B" class="enem-opt text-left py-1 text-white/85 hover:text-[#facc15] transition cursor-pointer flex items-baseline gap-3">
+                  <span class="font-display font-bold text-[#facc15]">B)</span>
+                  <span>II — evaporação</span>
+                </button>
+
+                <button type="button" data-option="C" class="enem-opt text-left py-1 text-white/85 hover:text-[#facc15] transition cursor-pointer flex items-baseline gap-3">
+                  <span class="font-display font-bold text-[#facc15]">C)</span>
+                  <span>III — oxidação</span>
+                </button>
+
+                <button type="button" data-option="D" class="enem-opt text-left py-1 text-white/85 hover:text-[#facc15] transition cursor-pointer flex items-baseline gap-3">
+                  <span class="font-display font-bold text-[#facc15]">D)</span>
+                  <span>IV — dispersão</span>
+                </button>
+
+                <button type="button" data-option="E" class="enem-opt text-left py-1 text-white/85 hover:text-[#facc15] transition cursor-pointer flex items-baseline gap-3">
+                  <span class="font-display font-bold text-[#facc15]">E)</span>
+                  <span>V — sedimentação</span>
+                </button>
+              </div>
+
+              <!-- Área de Feedback / Gabarito Comentado (Apenas texto limpo) -->
+              <div id="enemFeedback" class="pt-3 border-t border-white/15">
+                <p id="enemHint" class="text-xs sm:text-sm text-white/55 italic">
+                  Clique em uma das alternativas acima para conferir o gabarito comentado.
+                </p>
+                <div id="enemExplanation" class="hidden space-y-1.5">
+                  <p id="enemStatus" class="font-display text-base sm:text-lg font-bold text-[#facc15]"></p>
+                  <p class="text-xs sm:text-sm text-[#e5e5e5]/90 leading-relaxed">
+                    <strong class="text-white">Justificativa:</strong> A <span class="text-[#facc15] font-medium">oxidação (III)</span> é a única transformação química entre os processos numerados, pois os componentes do petróleo reagem com o oxigênio (sob ação da luz solar) e formam novas substâncias. Já espalhamento, evaporação, dispersão e sedimentação são apenas fenômenos físicos.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Rodapé Minimalista com Controles de Navegação -->
+  <footer class="w-full max-w-6xl mx-auto px-6 sm:px-12 py-6 flex items-center justify-between z-40">
+    <!-- Indicadores de Traços Minimalistas -->
+    <div id="dotsContainer" class="hidden sm:flex items-center gap-2">
+      <!-- Gerado via JS -->
+    </div>
+
+    <span class="text-xs text-white/40 sm:hidden">Deslize ou use os botões</span>
+
+    <!-- Botões Anterior / Próximo sem caixas pesadas -->
+    <div class="flex items-center gap-6 ml-auto sm:ml-0 text-sm font-medium">
+      <button id="btnPrev" class="text-white/75 hover:text-[#facc15] disabled:opacity-25 disabled:pointer-events-none flex items-center gap-2 transition cursor-pointer py-2">
+        <i class="fa-solid fa-arrow-left text-xs"></i>
+        <span>Anterior</span>
+      </button>
+
+      <span class="text-white/15">|</span>
+
+      <button id="btnNext" class="text-[#facc15] hover:text-white disabled:opacity-25 disabled:pointer-events-none font-bold flex items-center gap-2 transition cursor-pointer py-2">
+        <span>Próximo</span>
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Lógica JavaScript de Navegação, Teclado, Touch e Tela Cheia -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const slideCounter = document.getElementById('slideCounter');
+      const progressBar = document.getElementById('progressBar');
+      const dotsContainer = document.getElementById('dotsContainer');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const fullscreenIcon = document.getElementById('fullscreenIcon');
+
+      // Modal de Índice
+      const btnIndex = document.getElementById('btnIndex');
+      const indexModal = document.getElementById('indexModal');
+      const closeIndex = document.getElementById('closeIndex');
+      const indexList = document.getElementById('indexList');
+
+      let currentSlide = 0;
+      const totalSlides = slides.length;
+
+      function padZero(num) {
+        return num < 10 ? `0${num}` : `${num}`;
+      }
+
+      // Criar indicadores minimalistas e itens do índice
+      slides.forEach((slide, idx) => {
+        // Indicador (traço fino)
+        const dot = document.createElement('button');
+        dot.className = 'h-[2px] transition-all duration-300 cursor-pointer ' +
+          (idx === 0 ? 'w-8 bg-[#facc15]' : 'w-3 bg-white/25 hover:bg-white/60');
+        dot.setAttribute('aria-label', `Ir para slide ${idx + 1}`);
+        dot.addEventListener('click', () => goToSlide(idx));
+        dotsContainer.appendChild(dot);
+
+        // Item no Índice Rápido (apenas texto e linha fina)
+        const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+        const itemBtn = document.createElement('button');
+        itemBtn.className = 'text-left py-3.5 text-base sm:text-lg text-white/85 hover:text-[#facc15] transition flex items-center justify-between cursor-pointer';
+        itemBtn.innerHTML = `<span>${title}</span><span class="text-xs text-[#facc15] uppercase tracking-widest">Ir →</span>`;
+        itemBtn.addEventListener('click', () => {
+          goToSlide(idx);
+          toggleIndexModal(false);
+        });
+        indexList.appendChild(itemBtn);
+      });
+
+      const dots = Array.from(dotsContainer.children);
+
+      function goToSlide(index) {
+        if (index < 0 || index >= totalSlides) return;
+
+        // Ocultar slide atual
+        slides[currentSlide].classList.remove('active');
+        dots[currentSlide].className = 'h-[2px] w-3 bg-white/25 hover:bg-white/60 transition-all duration-300 cursor-pointer';
+
+        // Atualizar índice
+        currentSlide = index;
+
+        // Mostrar novo slide
+        slides[currentSlide].classList.add('active');
+        dots[currentSlide].className = 'h-[2px] w-8 bg-[#facc15] transition-all duration-300 cursor-pointer';
+
+        // Atualizar contador (01 / 08) e barra de progresso
+        slideCounter.textContent = `${padZero(currentSlide + 1)} / ${padZero(totalSlides)}`;
+        const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+        progressBar.style.width = `${progressPercent}%`;
+
+        // Estado dos botões
+        btnPrev.disabled = currentSlide === 0;
+        btnNext.disabled = currentSlide === totalSlides - 1;
+      }
+
+      // Eventos dos botões
+      btnPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
+      btnNext.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+      // Navegação por teclado
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          if (!indexModal.classList.contains('flex')) {
+            e.preventDefault();
+            goToSlide(currentSlide + 1);
+          }
+        } else if (e.key === 'ArrowLeft') {
+          if (!indexModal.classList.contains('flex')) {
+            e.preventDefault();
+            goToSlide(currentSlide - 1);
+          }
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleFullscreen();
+        } else if (e.key.toLowerCase() === 'm') {
+          toggleIndexModal();
+        } else if (e.key === 'Escape') {
+          toggleIndexModal(false);
+        }
+      });
+
+      // Suporte a gestos de deslizar (Swipe)
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) {
+            goToSlide(currentSlide + 1);
+          } else {
+            goToSlide(currentSlide - 1);
+          }
+        }
+      }, { passive: true });
+
+      // Controle de Tela Cheia (Fullscreen)
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        }
+      }
+
+      btnFullscreen.addEventListener('click', toggleFullscreen);
+
+      document.addEventListener('fullscreenchange', () => {
+        if (document.fullscreenElement) {
+          fullscreenIcon.classList.replace('fa-expand', 'fa-compress');
+        } else {
+          fullscreenIcon.classList.replace('fa-compress', 'fa-expand');
+        }
+      });
+
+      // Controle do Modal de Índice
+      function toggleIndexModal(forceState) {
+        const shouldOpen = forceState !== undefined ? forceState : indexModal.classList.contains('hidden');
+        if (shouldOpen) {
+          indexModal.classList.remove('hidden');
+          indexModal.classList.add('flex');
+        } else {
+          indexModal.classList.add('hidden');
+          indexModal.classList.remove('flex');
+        }
+      }
+
+      btnIndex.addEventListener('click', () => toggleIndexModal(true));
+      closeIndex.addEventListener('click', () => toggleIndexModal(false));
+
+      // Interatividade da Questão 92 do ENEM 2026
+      const enemOptions = Array.from(document.querySelectorAll('.enem-opt'));
+      const enemHint = document.getElementById('enemHint');
+      const enemExplanation = document.getElementById('enemExplanation');
+      const enemStatus = document.getElementById('enemStatus');
+
+      enemOptions.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chosen = btn.getAttribute('data-option');
+
+          // Resetar visual de todas as opções mantendo apenas branco e amarelo
+          enemOptions.forEach((item) => {
+            const optKey = item.getAttribute('data-option');
+            if (optKey === 'C') {
+              item.className = 'enem-opt text-left py-1 text-[#facc15] font-bold transition cursor-pointer flex items-baseline gap-3';
+            } else {
+              item.className = 'enem-opt text-left py-1 text-white/40 line-through transition cursor-pointer flex items-baseline gap-3';
+            }
+          });
+
+          // Exibir gabarito comentado
+          enemHint.classList.add('hidden');
+          enemExplanation.classList.remove('hidden');
+
+          if (chosen === 'C') {
+            enemStatus.textContent = '✓ Resposta Correta: Alternativa C (III — oxidação)';
+          } else {
+            enemStatus.textContent = `Você marcou a letra ${chosen}. A alternativa correta é a C (III — oxidação)`;
+          }
+        });
+      });
+
+      // Inicializar estado
+      goToSlide(0);
+    });
+  </script>
+</body>
+</html>
